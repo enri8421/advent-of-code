@@ -1,0 +1,72 @@
+# --- project ------------------------------------------------------------------
+[project]
+name = "adventofcode"
+version = "0.1.0"
+description = "Advent of Code solutions in Python, Haskell and Rust, with a small runner CLI"
+readme = "README.md"
+requires-python = ">=3.12,<3.13"
+dependencies = [
+    "advent-of-code-data>=2.2,<3",
+    "numpy>=2.5,<3",
+    "scipy>=1.18,<2",
+    "networkx>=3.7,<4",
+    "igraph>=1.0,<2",
+    "shapely>=2.2,<3",
+    "unionfind>=0.2,<0.3",
+]
+
+# --- dev tools: pinned, identical in every repo -------------------------------
+[dependency-groups]
+dev = [
+    "pytest==9.2.0",
+    "ruff==0.17.6",
+    "ty==1.0.0",
+]
+
+# --- uv -----------------------------------------------------------------------
+[tool.uv]
+package = false  # just scripts: nothing to build or install
+python-preference = "only-managed"  # uv's own Python builds: they include tkinter (debug.py)
+
+# --- ruff: formatter + linter -------------------------------------------------
+[tool.ruff]
+line-length = 100
+
+[tool.ruff.lint]
+select = [
+    "E", "W",  # pycodestyle
+    "F",       # pyflakes
+    "I",       # import sorting
+    "UP",      # pyupgrade: modern syntax for the configured Python version
+    "B",       # bugbear: likely bugs
+    "SIM",     # simplifications
+    "C4",      # comprehensions
+    "NPY",     # numpy-specific rules
+    "RUF",     # ruff-specific rules
+]
+ignore = [
+    "E501",    # line too long: the formatter handles wrapping
+    "E741",    # ambiguous names like `l`/`I`/`O`: common in maths/ML code
+]
+allowed-confusables = ["–", "−", "×"]  # en dash, minus sign, multiplication sign: used on purpose
+
+[tool.ruff.format]
+line-ending = "lf"  # always write \n line endings
+
+# --- ty: type checker ---------------------------------------------------------
+[tool.ty.analysis]
+return-type-inference = "always"  # infer return types of unannotated functions
+
+[tool.ty.terminal]
+error-on-warning = true  # warnings fail the check (locally and in CI)
+
+[tool.ty.rules]
+unused-ignore-comment = "error"          # `ty: ignore` that no longer suppresses anything
+possibly-unresolved-reference = "error"  # name bound only on some paths (if/loop)
+
+# --- pytest: tests ------------------------------------------------------------
+[tool.pytest]
+testpaths = ["tests"]
+pythonpath = ["."]                         # repos are scripts, not packages: import from the repo root
+filterwarnings = ["error::FutureWarning"]  # FutureWarnings fail the tests (locally and in CI)
+strict = true                              # unknown markers/config keys and xfail passes are errors

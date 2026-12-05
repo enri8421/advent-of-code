@@ -1,0 +1,37 @@
+# Python
+.venv/
+__pycache__/
+*.py[cod]
+
+# Tool caches
+.ruff_cache/
+.pytest_cache/
+
+# Secrets (pydantic-settings reads .env)
+.env
+.env.*
+!.env.example
+
+# OS / editor
+.DS_Store
+.vscode/
+
+# Project: Haskell and Rust binaries built by elf.py
+compiled/
+
+# Advent of Code data: keep downloaded inputs and puzzle content private
+inputs/
+examples/
+input*.txt
+*example*.txt
+puzzle*.txt
+puzzle*.md
+puzzle*.html
+
+# Advent of Code authentication/cache files
+.aocd/
+.aoc-session
+.aocd-token
+token
+tokens.json
+cookies.txt

@@ -1,0 +1,4 @@
+# Pins the Rust version for this repo (rustup installs it automatically, also in CI)
+[toolchain]
+channel = "1.92.0"
+components = ["rustfmt", "clippy", "rust-analyzer"]

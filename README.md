@@ -22,7 +22,7 @@ and the occasional surprisingly short solution.
 | Year | Stars earned | Languages |
 | :--- | :--- | :--- |
 | [2026](solutions/2026) | ⭐ **10 / 24** | Python |
-| [2025](solutions/2025) | ⭐ **24 / 24** 🏆 | Python |
+| [2025](solutions/2025) | ⭐ **24 / 24** 🏆 | Python · Rust |
 | [2024](solutions/2024) | ⭐ **50 / 50** 🏆 | Python |
 | [2016](solutions/2016) | ⭐ **8 / 50** | Haskell · Python · Rust |
 | [2015](solutions/2015) | ⭐ **50 / 50** 🏆 | Haskell · Python |

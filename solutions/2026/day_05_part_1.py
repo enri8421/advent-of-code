@@ -26,7 +26,6 @@ type Button = (
 
 
 def parse(encoded: str) -> Button:
-    print(encoded)
     if m := re.fullmatch(r"\[(\d+)\]", encoded):
         return (ButtonType.APPEND, int(m[1]))
     if m := re.fullmatch(r"\[\*(\d+)\]", encoded):

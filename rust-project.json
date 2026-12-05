@@ -1,0 +1,54 @@
+{
+  "sysroot": "compiled/rust-sysroot",
+  "sysroot_src": "compiled/rust-sysroot/lib/rustlib/src/rust/library",
+  "crates": [
+    {
+      "display_name": "solutions_2016_day_01_part_1",
+      "root_module": "solutions/2016/day_01_part_1.rs",
+      "edition": "2024",
+      "deps": []
+    },
+    {
+      "display_name": "solutions_2016_day_01_part_2",
+      "root_module": "solutions/2016/day_01_part_2.rs",
+      "edition": "2024",
+      "deps": []
+    },
+    {
+      "display_name": "solutions_2016_day_02_part_1",
+      "root_module": "solutions/2016/day_02_part_1.rs",
+      "edition": "2024",
+      "deps": []
+    },
+    {
+      "display_name": "solutions_2016_day_02_part_2",
+      "root_module": "solutions/2016/day_02_part_2.rs",
+      "edition": "2024",
+      "deps": []
+    },
+    {
+      "display_name": "solutions_2016_day_03_part_2",
+      "root_module": "solutions/2016/day_03_part_2.rs",
+      "edition": "2024",
+      "deps": []
+    },
+    {
+      "display_name": "solutions_2025_day_02_part_1",
+      "root_module": "solutions/2025/day_02_part_1.rs",
+      "edition": "2024",
+      "deps": []
+    },
+    {
+      "display_name": "solutions_2025_day_02_part_2",
+      "root_module": "solutions/2025/day_02_part_2.rs",
+      "edition": "2024",
+      "deps": []
+    },
+    {
+      "display_name": "templates_day_DD_part_N",
+      "root_module": "templates/day_DD_part_N.rs",
+      "edition": "2024",
+      "deps": []
+    }
+  ]
+}

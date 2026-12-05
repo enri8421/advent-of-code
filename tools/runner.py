@@ -4,10 +4,10 @@
 Solutions are solutions/<year>/day_<DD>_part_<N>.<py|hs|rs>: each one reads the puzzle
 input on stdin and prints only the answer. Inputs and accepted answers come from aocd.
 
-    ./elf.py              run all solutions and check them against the accepted answers
-    ./elf.py 2025         only the solutions of 2025
-    ./elf.py 2025 3       only 2025 day 3
-    ./elf.py 2025 3 1     only 2025 day 3 part 1
+    ./tools/runner.py              run all solutions and check them against the accepted answers
+    ./tools/runner.py 2025         only the solutions of 2025
+    ./tools/runner.py 2025 3       only 2025 day 3
+    ./tools/runner.py 2025 3 1     only 2025 day 3 part 1
 
 Haskell and Rust solutions are compiled into compiled/ with ghc and rustc (no cabal, no cargo):
 like the Haskell ones, the Rust solutions use only the standard library.
@@ -19,9 +19,9 @@ import subprocess
 import sys
 import time
 
-from aocd.models import Puzzle
+import aocd
 
-ROOT = pathlib.Path(__file__).parent
+ROOT = pathlib.Path(__file__).resolve().parents[1]
 SOLUTIONS = ROOT / "solutions"
 BUILD = ROOT / "compiled"  # binaries of the Haskell and Rust solutions
 
@@ -49,7 +49,7 @@ class Status(enum.Enum):
 
 def run(path: pathlib.Path) -> tuple[Status, str, float]:
     """Run a solution on its input; return its status, its output (or error) and the time."""
-    puzzle = Puzzle(int(path.parent.name), int(path.stem[4:6]))
+    puzzle = aocd.models.Puzzle(int(path.parent.name), int(path.stem[4:6]))
     cmd = command(path)
     start = time.perf_counter()
     result = subprocess.run(cmd, input=puzzle.input_data, capture_output=True, text=True)

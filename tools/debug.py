@@ -12,13 +12,11 @@ import queue
 import subprocess
 import threading
 import time
-import tkinter as tk
-from tkinter import ttk
+import tkinter
+import tkinter.ttk
 
-from aocd import submit
-from aocd.models import Puzzle
-
-import elf
+import aocd
+import runner
 
 # The run happens in a background thread; it sends text (or None when done) to the window
 messages: queue.Queue[str | None] = queue.Queue()
@@ -26,16 +24,16 @@ messages: queue.Queue[str | None] = queue.Queue()
 
 def solutions() -> list[str]:
     """All solution files, most recently modified first."""
-    paths = elf.SOLUTIONS.glob("*/day_*_part_*.*")
+    paths = runner.SOLUTIONS.glob("*/day_*_part_*.*")
     newest_first = sorted(paths, key=lambda p: p.stat().st_mtime, reverse=True)
-    return [str(p.relative_to(elf.ROOT)) for p in newest_first]
+    return [str(p.relative_to(runner.ROOT)) for p in newest_first]
 
 
 def run(relative_path: str, source: str, custom: str, send: bool) -> None:
-    path = elf.ROOT / relative_path
-    puzzle = Puzzle(int(path.parent.name), int(path.stem[4:6]))
-    elf.BUILD.mkdir(exist_ok=True)
-    cmd = elf.command(path)
+    path = runner.ROOT / relative_path
+    puzzle = aocd.models.Puzzle(int(path.parent.name), int(path.stem[4:6]))
+    runner.BUILD.mkdir(exist_ok=True)
+    cmd = runner.command(path)
 
     if source == "examples":
         inputs = [example.input_data for example in puzzle.examples]
@@ -64,7 +62,7 @@ def run(relative_path: str, source: str, custom: str, send: bool) -> None:
     if send and source == "input" and ok and answer:
         reply = io.StringIO()
         with contextlib.redirect_stdout(reply):
-            submit(answer, part="ab"[int(path.stem[-1]) - 1], day=puzzle.day, year=puzzle.year)
+            aocd.submit(answer, part="ab"[int(path.stem[-1]) - 1], day=puzzle.day, year=puzzle.year)
         messages.put(f"submitted {answer}:\n{reply.getvalue()}\n")
 
 
@@ -78,28 +76,30 @@ def run_in_background(relative_path: str, source: str, custom: str, send: bool) 
     messages.put(None)
 
 
-window = tk.Tk()
+window = tkinter.Tk()
 window.title("debug")
 
-top = ttk.Frame(window, padding=8)
+top = tkinter.ttk.Frame(window, padding=8)
 top.pack(fill="x")
-picker = ttk.Combobox(top, width=40, postcommand=lambda: picker.configure(values=solutions()))
+picker = tkinter.ttk.Combobox(
+    top, width=40, postcommand=lambda: picker.configure(values=solutions())
+)
 picker.set((solutions() or [""])[0])
 picker.pack(side="left", fill="x", expand=True)
-source = tk.StringVar(value="examples")
+source = tkinter.StringVar(value="examples")
 for label, value in [("Examples", "examples"), ("Input", "input"), ("Custom", "custom")]:
-    ttk.Radiobutton(top, text=label, variable=source, value=value).pack(side="left", padx=4)
-send = tk.BooleanVar(value=False)
-ttk.Checkbutton(top, text="Submit", variable=send).pack(side="left", padx=4)
-button = ttk.Button(top, text="Run")
+    tkinter.ttk.Radiobutton(top, text=label, variable=source, value=value).pack(side="left", padx=4)
+send = tkinter.BooleanVar(value=False)
+tkinter.ttk.Checkbutton(top, text="Submit", variable=send).pack(side="left", padx=4)
+button = tkinter.ttk.Button(top, text="Run")
 button.pack(side="left")
 
-custom_frame = ttk.LabelFrame(window, text="Custom input (paste here)", padding=4)
+custom_frame = tkinter.ttk.LabelFrame(window, text="Custom input (paste here)", padding=4)
 custom_frame.pack(fill="x", padx=8)
-custom = tk.Text(custom_frame, width=90, height=8, font=("Menlo", 12))
+custom = tkinter.Text(custom_frame, width=90, height=8, font=("Menlo", 12))
 custom.pack(fill="x")
 
-text = tk.Text(window, width=90, height=30, font=("Menlo", 12))
+text = tkinter.Text(window, width=90, height=30, font=("Menlo", 12))
 text.pack(fill="both", expand=True, padx=8, pady=8)
 
 

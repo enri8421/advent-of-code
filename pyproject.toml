@@ -26,7 +26,7 @@ dev = [
 # --- uv -----------------------------------------------------------------------
 [tool.uv]
 package = false  # just scripts: nothing to build or install
-python-preference = "only-managed"  # uv's own Python builds: they include tkinter (debug.py)
+python-preference = "only-managed"  # uv's own Python builds: they include tkinter (tools/debug.py)
 
 # --- ruff: formatter + linter -------------------------------------------------
 [tool.ruff]

@@ -16,7 +16,7 @@ __pycache__/
 .DS_Store
 .vscode/
 
-# Project: Haskell and Rust binaries built by elf.py
+# Project: Haskell and Rust binaries built by tools/runner.py
 compiled/
 
 # Advent of Code data: keep downloaded inputs and puzzle content private
